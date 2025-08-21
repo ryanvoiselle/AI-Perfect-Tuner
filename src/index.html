@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    This policy allows loading styles and scripts from the same origin,
+    and allows inline styles which might be used by some libraries.
+    It's a reasonable default for an Electron app.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Hondata Tuning Assistant</title>
+  <link rel="stylesheet" href="./renderer/styles/app.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19.1.1",
+      "react-dom/client": "https://esm.sh/react-dom@19.1.1/client"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./renderer/index.js"></script>
+</body>
+</html>
