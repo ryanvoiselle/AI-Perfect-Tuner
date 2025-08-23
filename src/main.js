@@ -196,7 +196,9 @@ function createMenu() {
 app.whenReady().then(() => {
   log.info('Application starting...');
   if (!isDev) {
-    autoUpdater.checkForUpdatesAndNotify();
+    autoUpdater.checkForUpdatesAndNotify().catch(err => {
+      log.error('Auto-updater error:', err);
+    });
   }
   createSplashWindow();
   setTimeout(createMainWindow, 500);
