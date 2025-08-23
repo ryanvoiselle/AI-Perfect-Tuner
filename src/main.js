@@ -5,13 +5,16 @@ const Store = require('electron-store');
 const log = require('electron-log');
 const { autoUpdater } = require('electron-updater');
 
+const isDev = !app.isPackaged;
+
 // Configure logging
 log.transports.file.level = 'info';
 log.transports.console.level = 'debug';
 
 // Configure auto-updater
-autoUpdater.logger = log;
-autoUpdater.checkForUpdatesAndNotify();
+if (!isDev) {
+  autoUpdater.logger = log;
+}
 
 // Initialize settings store
 const store = new Store({
@@ -66,7 +69,11 @@ function createMainWindow() {
   });
 
   // Load the app
-  mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  if (isDev) {
+    mainWindow.loadURL('http://localhost:5173');
+  } else {
+    mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  }
 
   // Save window bounds on resize/move
   mainWindow.on('resize', () => saveBounds());
@@ -188,6 +195,9 @@ function createMenu() {
 // App event handlers
 app.whenReady().then(() => {
   log.info('Application starting...');
+  if (!isDev) {
+    autoUpdater.checkForUpdatesAndNotify();
+  }
   createSplashWindow();
   setTimeout(createMainWindow, 500);
 });
