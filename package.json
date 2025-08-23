@@ -5,7 +5,7 @@
   "main": "dist/main.js",
   "type": "commonjs",
   "scripts": {
-    "start": "electron .",
+    "start": "npm run build && electron .",
     "dev:renderer": "vite",
     "dev:main": "esbuild src/main.js --bundle --platform=node --outfile=dist/main.js --external:electron --sourcemap",
     "dev": "concurrently \"npm:dev:renderer\" \"wait-on http://localhost:5173 && npm run dev:main && electron .\"",

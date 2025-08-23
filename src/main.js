@@ -70,7 +70,10 @@ function createMainWindow() {
 
   // Load the app
   if (isDev) {
-    mainWindow.loadURL('http://localhost:5173');
+    mainWindow.loadURL('http://localhost:5173').catch((e) => {
+        log.error('Failed to load dev URL, falling back to file.', e);
+        mainWindow.loadFile(path.join(__dirname, 'index.html'));
+    });
   } else {
     mainWindow.loadFile(path.join(__dirname, 'index.html'));
   }
